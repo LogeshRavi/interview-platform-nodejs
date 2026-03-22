@@ -11,17 +11,15 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("API is running...");
 });
+const PORT = process.env.PORT || 5000;
 
-app.listen(5000, () => {
+app.listen(PORT, () => {
   console.log("Server running on port 5000");
 });
 
 //KTEXa24HZFBRaOOT
 //interview_platform
-mongoose
-  .connect(
-    "mongodb+srv://interview_platform:KTEXa24HZFBRaOOT@cluster0.rlfwo.mongodb.net/interviewDB",
-  )
+mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("DB connected"))
   .catch((err) => console.log(err));
 
