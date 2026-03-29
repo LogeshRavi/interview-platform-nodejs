@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const interviewSchema = new mongoose.Schema({
   company: String,
@@ -6,10 +6,28 @@ const interviewSchema = new mongoose.Schema({
   experience: String,
   questions: String,
   difficulty: String,
+  createdBy: {
+    name: String,
+    email: String,
+  },
+  isDeleted: {
+    type: Boolean,
+    default: false,
+  },
+  upvotes: {
+  type: Number,
+  default: 0,
+},
+upvotedBy: [
+  {
+    type: String, // store user uid/email
+  },
+],
+
   createdAt: {
     type: Date,
     default: Date.now,
   },
 });
 
-module.exports = mongoose.model("Interview", interviewSchema);
+export default mongoose.model("Interview", interviewSchema);
